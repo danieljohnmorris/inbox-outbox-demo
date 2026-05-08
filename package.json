@@ -1,0 +1,36 @@
+{
+  "name": "inbox-outbox-demo",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Outbox + Inbox patterns demonstrated locally with DynamoDB Local and LocalStack EventBridge.",
+  "type": "module",
+  "scripts": {
+    "up": "docker compose up -d",
+    "down": "docker compose down -v",
+    "bootstrap": "tsx scripts/bootstrap.ts",
+    "order": "tsx scripts/create-order.ts",
+    "pipe": "tsx src/pipe/worker.ts",
+    "payments": "tsx src/payments/consumer.ts",
+    "dev": "concurrently -n pipe,payments -c blue,green \"pnpm pipe\" \"pnpm payments\"",
+    "inspect": "tsx scripts/inspect.ts",
+    "chaos:replay": "tsx scripts/chaos-replay.ts",
+    "chaos:stuck-claim": "tsx scripts/chaos-stuck-claim.ts",
+    "chaos:manual-fix": "tsx scripts/chaos-manual-fix.ts",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "dependencies": {
+    "@aws-sdk/client-dynamodb": "3.658.1",
+    "@aws-sdk/client-dynamodb-streams": "3.658.1",
+    "@aws-sdk/client-eventbridge": "3.658.1",
+    "@aws-sdk/client-sqs": "3.658.1",
+    "@aws-sdk/util-dynamodb": "3.658.1"
+  },
+  "devDependencies": {
+    "@types/node": "22.7.4",
+    "concurrently": "9.0.1",
+    "tsx": "4.19.1",
+    "typescript": "5.6.2",
+    "vitest": "2.1.1"
+  }
+}

@@ -1,0 +1,17 @@
+services:
+  dynamodb:
+    image: amazon/dynamodb-local:2.5.2
+    container_name: ioo-dynamodb
+    command: -jar DynamoDBLocal.jar -sharedDb -inMemory
+    ports:
+      - "8000:8000"
+
+  localstack:
+    image: localstack/localstack:3.8
+    container_name: ioo-localstack
+    ports:
+      - "4566:4566"
+    environment:
+      SERVICES: events,sqs
+      DEBUG: "0"
+      EAGER_SERVICE_LOADING: "1"
